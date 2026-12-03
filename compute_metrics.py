@@ -15,10 +15,10 @@ def compute(data, node_num: int = 1, node_sum: int = None):
     replies_sent = 0
     replies_received = 0
 
-    req_sent = 0
-    req_received = 0
-    req_sent = 0
-    req_received = 0
+    req_bytes_sent = 0
+    req_bytes_received = 0
+    req_data_sent = 0
+    req_data_received = 0
 
     rtt_list = []
     reply_delay = []
