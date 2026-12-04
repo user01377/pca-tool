@@ -1,5 +1,6 @@
 #!/bin/python
 import time
+import re
 
 PROTOCOL_INDEX = 4
 INFO_INDEX = 6
@@ -7,11 +8,11 @@ INFO_INDEX = 6
 numset = set(chr(i) for i in range(49,58))
 
 def new_filename(filename):
-    for char in filename:
-        if char in numset:
-            NODE_NUM = char
-
-    return f"Node{int(NODE_NUM)}_filtered.txt"
+    match = re.search(r"Node(\d+)", filename)
+    if match:
+        node_num = match.group(1)
+        return f"Node{node_num}_filtered.txt"
+    return "filtered_output.txt"
 
 def filter(filename):
     new_name = new_filename(filename)

@@ -2,13 +2,19 @@
 
 import re
 
-
-def compute(data, node_num: int = 1, node_sum: int = None):
+def compute(data, node_num: int = 1, node_sum: int = None, output_filename="compute_metrics_output.csv"):
     print("called compute function in compute_metrics.py")
     # simple example: compute count, mean, min, max
 
     if node_sum is not None:
         node_sum = node_sum
+
+    if isinstance(data, str):
+        parsed_packets = []
+        with open(data, "r") as f:
+            for line in f:
+                pass
+        data = parsed_packets
 
     requests_sent = 0
     requests_received = 0
@@ -85,9 +91,10 @@ def compute(data, node_num: int = 1, node_sum: int = None):
     avg_rtt = (total_rtt / len(rtt_list)) * 1000 if rtt_list else 0.0
     throughput = (req_bytes_sent / total_rtt) / 1000 if total_rtt else 0.0
     goodput = (req_data_sent / total_rtt) / 1000 if total_rtt else 0.0
-    avg_reply_delay = sum(reply_delay) / len(reply_delay) if reply_delay else 0.0
+    avg_reply_delay = sum(reply_delay) / \
+        len(reply_delay) if reply_delay else 0.0
 
-    return [
+    results = [
         (node_num, "Size", "Requests Sent", requests_sent),
         (node_num, "Size", "Requests Received", requests_received),
         (node_num, "Size", "Replies Sent", replies_sent),
@@ -101,6 +108,14 @@ def compute(data, node_num: int = 1, node_sum: int = None):
         (node_num, "Time", "Request Goodput (kB/sec)", round(goodput, 1)),
         (node_num, "Time", "Average Reply Delay (us)", round(avg_reply_delay, 2)),
     ]
+
+    file_mode = "w" if node_num == 1 else "a"
+    with open("compute_metrics_output.csv", file_mode) as f:
+        if node_num == 1:
+            f.write("Node,Category,Metric,Value\n")
+        for row in results:
+            f.write(f"{row[0]},{row[1]},{row[2]},{row[3]}\n")
+    return results
 
 
 if __name__ == "__main__":
